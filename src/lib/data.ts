@@ -1,34 +1,28 @@
-import heroMunnar from "@/assets/hero-munnar.jpg.asset.json";
-import heroBackwaters from "@/assets/hero-backwaters.jpg.asset.json";
-import heroCoast from "@/assets/hero-coast.jpg.asset.json";
-import mountain from "@/assets/mountain.jpg.asset.json";
-import water from "@/assets/water.jpg.asset.json";
-import temple from "@/assets/temple.jpg.asset.json";
-import forest from "@/assets/forest.jpg.asset.json";
-import city from "@/assets/city.jpg.asset.json";
-import park from "@/assets/park.jpg.asset.json";
-import students from "@/assets/students.jpg.asset.json";
-import group from "@/assets/group.jpg.asset.json";
-import dhanushkodi from "@/assets/dhanushkodi.jpg.asset.json";
-import food from "@/assets/food.jpg.asset.json";
-import road from "@/assets/road.jpg.asset.json";
-
 export const IMG = {
-  heroMunnar: heroMunnar.url,
-  heroBackwaters: heroBackwaters.url,
-  heroCoast: heroCoast.url,
-  mountain: mountain.url,
-  water: water.url,
-  temple: temple.url,
-  forest: forest.url,
-  city: city.url,
-  park: park.url,
-  students: students.url,
-  group: group.url,
-  dhanushkodi: dhanushkodi.url,
-  food: food.url,
-  road: road.url,
+  heroMunnar: "/images/travel/hero-munnar.webp",
+  heroBackwaters: "/images/travel/hero-backwaters.webp",
+  heroCoast: "/images/travel/hero-coast.webp",
+  mountain: "/images/travel/mountain.webp",
+  water: "/images/travel/water.webp",
+  temple: "/images/travel/temple.webp",
+  forest: "/images/travel/forest.webp",
+  city: "/images/travel/city.webp",
+  park: "/images/travel/park.webp",
+  students: "/images/travel/students.webp",
+  group: "/images/travel/group.webp",
+  dhanushkodi: "/images/travel/dhanushkodi.webp",
+  food: "/images/travel/food.webp",
+  road: "/images/travel/road.webp",
 } as const;
+
+export function travelSrcSet(src: string) {
+  const small = src.replace(/\.webp$/, "-480.webp");
+  if (src.startsWith("/images/travel/hero-")) {
+    const medium = src.replace(/\.webp$/, "-800.webp");
+    return `${small} 480w, ${medium} 800w, ${src} 1600w`;
+  }
+  return `${small} 480w, ${src} ${src === IMG.dhanushkodi ? 695 : 1120}w`;
+}
 
 export const PHONE = "916380211868";
 export const PHONE_DISPLAY = "63802 11868";
@@ -94,26 +88,16 @@ export const TERRAIN_IMG: Record<Terrain, string> = {
   city: IMG.city,
 };
 
-/** Wikipedia article used for a destination photo when its name alone is ambiguous. */
-const WIKI_TITLE: Record<string, string> = {
-  kochi: "Kochi",
-  alleppey: "Alappuzha",
-  "athirappilly-waterfalls": "Athirappilly Falls",
-  aanakulam: "Anakulam",
-  gavi: "Gavi, Kerala",
-  coorg: "Kodagu district",
-  mysuru: "Mysore Palace",
-  sakleshpur: "Sakleshpura",
-  kabini: "Kabini Reservoir",
-  trichy: "Tiruchirappalli",
-  kanniyakumari: "Kanyakumari",
-  courtallam: "Kutralam",
-  hogenakkal: "Hogenakkal Falls",
-  "kukke-subramanya": "Kukke Subramanya Temple",
-  belur: "Belur, Karnataka",
-  gokarna: "Gokarna, Karnataka",
-  idukki: "Idukki Dam",
-  wayanad: "Wayanad district",
+const DESTINATION_PHOTO: Record<string, { src: string; alt: string } | undefined> = {
+  munnar: { src: IMG.heroMunnar, alt: "Tea gardens in Munnar" },
+  alleppey: { src: IMG.heroBackwaters, alt: "Houseboat on the Alappuzha backwaters" },
+  varkala: { src: IMG.heroCoast, alt: "Varkala cliffs at dusk" },
+  "athirappilly-waterfalls": { src: IMG.water, alt: "Athirappilly Falls" },
+  coorg: { src: IMG.forest, alt: "Coffee plantation in Coorg" },
+  mysuru: { src: IMG.city, alt: "Mysore Palace" },
+  madurai: { src: IMG.temple, alt: "Meenakshi Temple in Madurai" },
+  dhanushkodi: { src: IMG.dhanushkodi, alt: "Dhanushkodi lighthouse" },
+  valparai: { src: IMG.road, alt: "Hairpin bends on the road to Valparai" },
 };
 
 export type Destination = {
@@ -121,15 +105,18 @@ export type Destination = {
   name: string;
   state: StateName;
   terrain: Terrain;
-  wiki: string;
   index: number;
 };
+
+export function destinationPhoto({ id, terrain }: Destination) {
+  return DESTINATION_PHOTO[id] ?? { src: TERRAIN_IMG[terrain], alt: `${TERRAIN_LABEL[terrain]} in South India` };
+}
 
 export const DESTINATIONS: Destination[] = STATES.flatMap((state) =>
   DIRECTORY[state].split(",").map((name) => ({ name, state })),
 ).map((d, i) => {
   const id = slug(d.name);
-  return { ...d, id, terrain: terrainOf(d.name), wiki: WIKI_TITLE[id] ?? d.name, index: i + 1 };
+  return { ...d, id, terrain: terrainOf(d.name), index: i + 1 };
 });
 
 export const findDestination = (id: string) => DESTINATIONS.find((d) => d.id === id);
@@ -239,18 +226,18 @@ export const PACKAGE_FILTERS = [
 ];
 
 export const GALLERY: { src: string; title: string; tag: string }[] = [
-  { src: IMG.heroMunnar, title: "Tea hills at sunrise", tag: "Mountains" },
-  { src: IMG.heroCoast, title: "Cliffs above the sea", tag: "Beaches" },
+  { src: IMG.heroMunnar, title: "Tea hills of Munnar", tag: "Mountains" },
+  { src: IMG.heroCoast, title: "Varkala cliffs at dusk", tag: "Beaches" },
   { src: IMG.water, title: "Forest waterfall", tag: "Waterfalls" },
   { src: IMG.temple, title: "Temple by the tank", tag: "Temples" },
-  { src: IMG.group, title: "Sunrise viewpoint", tag: "Group Trips" },
+  { src: IMG.group, title: "Munnar’s Top Station", tag: "Group Trips" },
   { src: IMG.mountain, title: "Nilgiri morning", tag: "Mountains" },
   { src: IMG.heroBackwaters, title: "Backwater morning", tag: "Nature" },
   { src: IMG.park, title: "A day of rides", tag: "Theme Parks" },
-  { src: IMG.dhanushkodi, title: "Road between two seas", tag: "Beaches" },
-  { src: IMG.forest, title: "Coffee estate trail", tag: "Adventure" },
-  { src: IMG.students, title: "Learning on the road", tag: "Group Trips" },
-  { src: IMG.city, title: "Palace forecourt", tag: "Temples" },
+  { src: IMG.dhanushkodi, title: "Dhanushkodi lighthouse", tag: "Beaches" },
+  { src: IMG.forest, title: "Coffee country in Coorg", tag: "Adventure" },
+  { src: IMG.students, title: "Munnar Tea Museum", tag: "Group Trips" },
+  { src: IMG.city, title: "Mysore Palace", tag: "Temples" },
   { src: IMG.road, title: "The road up", tag: "Nature" },
   { src: IMG.food, title: "Lunch on a banana leaf", tag: "Group Trips" },
 ];

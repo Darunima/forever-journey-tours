@@ -1,6 +1,7 @@
 import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { travelSrcSet } from "@/lib/data";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -68,6 +69,7 @@ export function Photo({
   className,
   priority = false,
   parallax = true,
+  sizes = "(min-width: 1024px) 45vw, 92vw",
   children,
 }: {
   src: string;
@@ -75,23 +77,19 @@ export function Photo({
   className?: string;
   priority?: boolean;
   parallax?: boolean;
+  sizes?: string;
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], parallax ? ["-7%", "7%"] : ["0%", "0%"]);
   return (
-    <motion.div
-      ref={ref}
-      className={cn("group relative overflow-hidden bg-sage", className)}
-      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 1.4, ease: EASE }}
-    >
+    <div ref={ref} className={cn("group relative overflow-hidden bg-sage", className)}>
       <motion.div className="absolute inset-0" style={{ y, scale: parallax ? 1.16 : 1 }}>
         <img
           src={src}
+          srcSet={travelSrcSet(src)}
+          sizes={sizes}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
@@ -99,7 +97,7 @@ export function Photo({
         />
       </motion.div>
       {children}
-    </motion.div>
+    </div>
   );
 }
 

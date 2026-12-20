@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/cards";
 import { Counter, EASE, Photo, Reveal, SectionHead, Words } from "@/components/site/motion";
-import { CATEGORIES, DESTINATIONS, DEVOTIONAL, IMG, PACKAGES, PARKS, STATES, wa } from "@/lib/data";
+import { CATEGORIES, DESTINATIONS, DEVOTIONAL, IMG, PACKAGES, PARKS, STATES, travelSrcSet, wa } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -29,10 +29,11 @@ export const Route = createFileRoute("/")({
 });
 
 const SLIDES = [
-  { img: IMG.heroMunnar, place: "Munnar", state: "Kerala", note: "Tea hills at first light", id: "munnar" },
-  { img: IMG.heroBackwaters, place: "Alleppey", state: "Kerala", note: "Slow mornings on the backwaters", id: "alleppey" },
-  { img: IMG.heroCoast, place: "Varkala", state: "Kerala", note: "Cliffs above a warm sea", id: "varkala" },
+  { img: IMG.heroMunnar, place: "Munnar", state: "Kerala", note: "Rolling hills of tea", id: "munnar" },
+  { img: IMG.heroBackwaters, place: "Alleppey", state: "Kerala", note: "Houseboats on the backwaters", id: "alleppey" },
+  { img: IMG.heroCoast, place: "Varkala", state: "Kerala", note: "Coastal cliffs at dusk", id: "varkala" },
 ] as const;
+const HERO_IMAGE_SIZES = "(min-width: 1024px) 45vw, (min-width: 640px) 576px, 92vw";
 
 function Hero() {
   const reduced = useReducedMotion();
@@ -45,9 +46,24 @@ function Hero() {
 
   useEffect(() => {
     if (!playing || reduced) return;
-    const t = window.setInterval(() => setI((n) => (n + 1) % SLIDES.length), 6500);
-    return () => window.clearInterval(t);
-  }, [playing, reduced]);
+    const nextIndex = (i + 1) % SLIDES.length;
+    const nextSlide = SLIDES[nextIndex];
+    if (!nextSlide) return;
+    let canceled = false;
+    const timer = window.setInterval(() => {
+      const image = new Image();
+      image.sizes = HERO_IMAGE_SIZES;
+      image.srcset = travelSrcSet(nextSlide.img);
+      image.src = nextSlide.img;
+      void image.decode().then(() => {
+        if (!canceled) setI(nextIndex);
+      }, () => undefined);
+    }, 6500);
+    return () => {
+      canceled = true;
+      window.clearInterval(timer);
+    };
+  }, [i, playing, reduced]);
 
   const slide = SLIDES[i] ?? SLIDES[0];
   const next = SLIDES[(i + 1) % SLIDES.length] ?? SLIDES[0];
@@ -94,12 +110,7 @@ function Hero() {
         </motion.div>
 
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-          <motion.div
-            className="shape-arch relative aspect-[4/5] overflow-hidden bg-sage shadow-[var(--shadow-soft)] lg:ml-10"
-            initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 20px 20px)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 20px 20px)" }}
-            transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
-          >
+          <div className="shape-arch relative aspect-[4/5] overflow-hidden bg-sage shadow-[var(--shadow-soft)] lg:ml-10">
             <motion.div className="absolute inset-0" style={{ y: imgY }}>
               <AnimatePresence initial={false}>
                 <motion.div
@@ -112,6 +123,8 @@ function Hero() {
                 >
                   <img
                     src={slide.img}
+                    srcSet={travelSrcSet(slide.img)}
+                    sizes={HERO_IMAGE_SIZES}
                     alt={`${slide.place}, ${slide.state}`}
                     fetchPriority={i === 0 ? "high" : "auto"}
                     className="animate-kenburns size-full object-cover"
@@ -119,7 +132,7 @@ function Hero() {
                 </motion.div>
               </AnimatePresence>
             </motion.div>
-          </motion.div>
+          </div>
 
           <motion.div
             className="animate-drift absolute bottom-10 -left-2 z-10 w-60 rounded-md bg-paper/95 p-5 shadow-[var(--shadow-float)] backdrop-blur-sm sm:left-0 lg:-left-6"
@@ -157,7 +170,7 @@ function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.1, ease: EASE, delay: 1.4 }}
           >
-            <img src={next.img} alt="" className="size-full object-cover" />
+            <img src={next.img.replace(/\.webp$/, "-480.webp")} alt="" loading="lazy" className="size-full object-cover" />
           </motion.div>
 
           <div className="absolute right-2 bottom-4 z-10 flex items-center gap-3 lg:-right-2">
@@ -211,6 +224,8 @@ function Tile({ img, label, title, n }: { img: string; label: string; title: str
       >
         <img
           src={img}
+          srcSet={travelSrcSet(img)}
+          sizes="(min-width: 640px) 368px, 78vw"
           alt={title}
           loading="lazy"
           className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.08]"
@@ -344,16 +359,16 @@ function Journeys() {
         </svg>
         <div className="mt-6 grid gap-10 md:grid-cols-3">
           {PACKAGES.slice(0, 3).map((p, n) => (
-            <Reveal key={p.name} delay={n * 0.12} className={cn(n === 1 && "md:mt-16", n === 2 && "md:mt-8")}>
+            <div key={p.name} className={cn(n === 1 && "md:mt-16", n === 2 && "md:mt-8")}>
               <Link to="/packages" className="group block">
-                <Photo src={p.img} alt={p.name} className="aspect-[4/5] rounded-md" />
+                <Photo src={p.img} alt={p.name} sizes="(min-width: 768px) 30vw, 92vw" className="aspect-[4/5] rounded-md" />
                 <p className="eyebrow mt-6 text-[0.6rem] text-terracotta">
                   {p.region} · {p.kind}
                 </p>
                 <h3 className="mt-3 text-4xl transition-colors duration-500 group-hover:text-terracotta">{p.name}</h3>
                 <p className="mt-2 text-muted-foreground">{p.route}</p>
               </Link>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>
@@ -427,10 +442,13 @@ function Categories() {
         </div>
         <div className="relative hidden lg:block">
           <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-t-[14rem] rounded-b-md bg-sage shadow-[var(--shadow-soft)]">
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               <motion.img
                 key={current?.name}
                 src={current?.img}
+                srcSet={current && travelSrcSet(current.img)}
+                sizes="40vw"
+                loading="lazy"
                 alt={current?.name ?? ""}
                 className="absolute inset-0 size-full object-cover"
                 initial={{ opacity: 0, scale: 1.1 }}
@@ -454,7 +472,7 @@ function Band() {
     <section ref={ref} className="relative flex min-h-[85vh] items-end overflow-hidden">
       <motion.img
         src={IMG.dhanushkodi}
-        alt="The road at Dhanushkodi with the sea on both sides"
+        alt="The lighthouse at Dhanushkodi"
         loading="lazy"
         style={{ y, scale: 1.25 }}
         className="absolute inset-0 size-full object-cover"

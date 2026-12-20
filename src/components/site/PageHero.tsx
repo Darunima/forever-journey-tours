@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { DestPhoto } from "./DestPhoto";
 import { Photo, Reveal, Words } from "./motion";
 
 export function PageHero({
@@ -9,7 +8,6 @@ export function PageHero({
   copy,
   img,
   alt,
-  wiki,
   children,
 }: {
   eyebrow: string;
@@ -18,7 +16,6 @@ export function PageHero({
   copy?: string;
   img: string;
   alt: string;
-  wiki?: string;
   children?: ReactNode;
 }) {
   return (
@@ -45,18 +42,12 @@ export function PageHero({
             </Reveal>
           ) : null}
         </div>
-        {wiki ? (
-          <Reveal className="relative aspect-[5/4] overflow-hidden rounded-t-[14rem] rounded-b-md bg-sage shadow-[var(--shadow-soft)] lg:aspect-[4/5]">
-            <DestPhoto wiki={wiki} fallback={img} alt={alt} priority />
-          </Reveal>
-        ) : (
-          <Photo
-            src={img}
-            alt={alt}
-            priority
-            className="aspect-[5/4] rounded-t-[14rem] rounded-b-md shadow-[var(--shadow-soft)] lg:aspect-[4/5]"
-          />
-        )}
+        <Photo
+          src={img}
+          alt={alt}
+          priority
+          className="aspect-[5/4] rounded-t-[14rem] rounded-b-md shadow-[var(--shadow-soft)] lg:aspect-[4/5]"
+        />
       </div>
     </section>
   );

@@ -1,27 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
-import { TERRAIN_IMG, TERRAIN_LABEL, wa, type Destination } from "@/lib/data";
+import { destinationPhoto, TERRAIN_LABEL, travelSrcSet, wa, type Destination } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { DestPhoto } from "./DestPhoto";
-import { EASE } from "./motion";
 
-export function DestinationCard({ d, i = 0, className }: { d: Destination; i?: number; className?: string }) {
+export function DestinationCard({ d, className }: { d: Destination; className?: string }) {
+  const photo = destinationPhoto(d);
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.9, ease: EASE, delay: (i % 3) * 0.08 }}
-    >
+    <div className={className}>
       <Link to="/destinations/$id" params={{ id: d.id }} className="group block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem] rounded-b-md bg-sage">
-          <DestPhoto
-            wiki={d.wiki}
-            fallback={TERRAIN_IMG[d.terrain]}
-            alt={`${d.name}, ${d.state}`}
-            className="transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"
+          <img
+            src={photo.src}
+            srcSet={travelSrcSet(photo.src)}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+            alt={photo.alt}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"
           />
           <span className="eyebrow absolute bottom-4 left-4 rounded-full bg-paper/90 px-3 py-1.5 text-[0.6rem] text-olive backdrop-blur-sm">
             {TERRAIN_LABEL[d.terrain]}
@@ -37,7 +31,7 @@ export function DestinationCard({ d, i = 0, className }: { d: Destination; i?: n
           <span className="eyebrow shrink-0 text-[0.62rem] text-muted-foreground">{d.state}</span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
