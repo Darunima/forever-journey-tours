@@ -134,7 +134,7 @@ function Book() {
             ))}
           </ol>
           <img
-            src={IMG.heroBackwaters}
+            src={IMG.heroBackwaters.replace(/\.webp$/, "-480.webp")}
             alt=""
             loading="lazy"
             className="shape-leaf animate-morph mt-10 hidden aspect-square w-48 object-cover shadow-[var(--shadow-float)] lg:block"

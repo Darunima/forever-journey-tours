@@ -66,8 +66,8 @@ function Destinations() {
           </p>
           {list.length ? (
             <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((d, i) => (
-                <DestinationCard key={d.id} d={d} i={i} />
+              {list.map((d) => (
+                <DestinationCard key={d.id} d={d} />
               ))}
             </div>
           ) : (

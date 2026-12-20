@@ -5,7 +5,7 @@ import { Chips } from "@/components/site/cards";
 import { PageHero } from "@/components/site/PageHero";
 import { EASE } from "@/components/site/motion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { GALLERY, GALLERY_FILTERS, IMG } from "@/lib/data";
+import { GALLERY, GALLERY_FILTERS, IMG, travelSrcSet } from "@/lib/data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/gallery")({
@@ -44,22 +44,24 @@ function Gallery() {
             }
           />
           <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3">
-            <AnimatePresence mode="popLayout">
-              {list.map((g, i) => (
+            <AnimatePresence mode="popLayout" initial={false}>
+              {list.map((g) => (
                 <motion.button
                   key={g.src}
                   type="button"
                   layout
                   onClick={() => setOpen(g)}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.8, ease: EASE, delay: (i % 3) * 0.06 }}
+                  transition={{ duration: 0.25, ease: EASE }}
                   className="group relative mb-6 block w-full overflow-hidden rounded-md bg-sage text-left"
                   aria-label={`Open photo: ${g.title}`}
                 >
                   <img
                     src={g.src}
+                    srcSet={travelSrcSet(g.src)}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                     alt={g.title}
                     loading="lazy"
                     className="w-full transition-transform duration-[1600ms] ease-out group-hover:scale-[1.06]"
@@ -84,7 +86,15 @@ function Gallery() {
         <DialogContent className="max-w-[min(92vw,70rem)] border-0 bg-paper p-3 sm:max-w-[min(92vw,70rem)]">
           <DialogTitle className="sr-only">{open?.title}</DialogTitle>
           <DialogDescription className="sr-only">{open?.tag}</DialogDescription>
-          {open ? <img src={open.src} alt={open.title} className="max-h-[82vh] w-full rounded-sm object-contain" /> : null}
+          {open ? (
+            <img
+              src={open.src}
+              srcSet={travelSrcSet(open.src)}
+              sizes="(min-width: 1220px) 1120px, 92vw"
+              alt={open.title}
+              className="max-h-[82vh] w-full rounded-sm object-contain"
+            />
+          ) : null}
         </DialogContent>
       </Dialog>
     </>

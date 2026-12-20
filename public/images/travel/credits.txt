@@ -1,6 +1,6 @@
 Friends Hollidayz — travel photo credits
 
-All photos were sourced from Wikimedia Commons and converted to WebP. Some were resized for the web. The licenses below apply to the individual photos.
+All photos were sourced from Wikimedia Commons and converted to WebP. The -480 and -800 files are smaller versions of the credited photos and have the same licenses.
 
 hero-munnar.webp — Munnar tea garden Nov-2026 1.jpg — Joydeep Chakraborty
 https://commons.wikimedia.org/wiki/File:Munnar_tea_garden_Nov-2026_1.jpg

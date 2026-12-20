@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { DestinationCard, EnquireButton } from "@/components/site/cards";
 import { PageHero } from "@/components/site/PageHero";
 import { Photo, Reveal, SectionHead } from "@/components/site/motion";
-import { DESTINATIONS, TERRAIN_IMG, TERRAIN_LABEL, findDestination, type Destination } from "@/lib/data";
+import { DESTINATIONS, TERRAIN_IMG, TERRAIN_LABEL, destinationPhoto, findDestination, type Destination } from "@/lib/data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/destinations/$id")({
@@ -50,6 +50,7 @@ const DETAILS = [
 
 function DestinationPage() {
   const d = Route.useLoaderData();
+  const photo = destinationPhoto(d);
   const related = DESTINATIONS.filter((x) => x.state === d.state && x.id !== d.id)
     .sort((a, b) => Number(b.terrain === d.terrain) - Number(a.terrain === d.terrain))
     .slice(0, 3);
@@ -59,9 +60,8 @@ function DestinationPage() {
         eyebrow={`${d.state} · ${TERRAIN_LABEL[d.terrain]}`}
         title={d.name}
         copy={`${d.name} is one of the ${d.state} destinations we plan journeys to. Tell us your dates and group size and we will shape the trip around you.`}
-        img={TERRAIN_IMG[d.terrain]}
-        alt={`${d.name}, ${d.state}`}
-        wiki={d.wiki}
+        img={photo.src}
+        alt={photo.alt}
       >
         <Link to="/book" search={{ destination: d.name }} className="btn btn-solid">
           Book this trip <ArrowRight className="size-4" />
@@ -107,8 +107,8 @@ function DestinationPage() {
         <div className="wrap">
           <SectionHead num="02" label={`More in ${d.state}`} title="Keep" italic="exploring." />
           <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((x, i) => (
-              <DestinationCard key={x.id} d={x} i={i} />
+            {related.map((x) => (
+              <DestinationCard key={x.id} d={x} />
             ))}
           </div>
         </div>

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Chips, EnquireButton } from "@/components/site/cards";
 import { PageHero } from "@/components/site/PageHero";
 import { EASE } from "@/components/site/motion";
-import { IMG, PACKAGES, PACKAGE_FILTERS } from "@/lib/data";
+import { IMG, PACKAGES, PACKAGE_FILTERS, travelSrcSet } from "@/lib/data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/packages")({
@@ -44,20 +44,22 @@ function Packages() {
             }
           />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="popLayout" initial={false}>
               {list.map((p) => (
                 <motion.article
                   key={p.name}
                   layout
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.7, ease: EASE }}
+                  transition={{ duration: 0.25, ease: EASE }}
                   className="group flex flex-col overflow-hidden rounded-md bg-ivory transition-shadow duration-700 hover:shadow-[var(--shadow-soft)]"
                 >
                   <div className="relative aspect-[3/2] overflow-hidden">
                     <img
                       src={p.img}
+                      srcSet={travelSrcSet(p.img)}
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw"
                       alt={p.name}
                       loading="lazy"
                       className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"

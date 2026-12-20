@@ -15,6 +15,15 @@ export const IMG = {
   road: "/images/travel/road.webp",
 } as const;
 
+export function travelSrcSet(src: string) {
+  const small = src.replace(/\.webp$/, "-480.webp");
+  if (src.startsWith("/images/travel/hero-")) {
+    const medium = src.replace(/\.webp$/, "-800.webp");
+    return `${small} 480w, ${medium} 800w, ${src} 1600w`;
+  }
+  return `${small} 480w, ${src} ${src === IMG.dhanushkodi ? 695 : 1120}w`;
+}
+
 export const PHONE = "916380211868";
 export const PHONE_DISPLAY = "63802 11868";
 export const EMAIL = "friendstourstravels868@gmail.com";
@@ -79,26 +88,16 @@ export const TERRAIN_IMG: Record<Terrain, string> = {
   city: IMG.city,
 };
 
-/** Wikipedia article used for a destination photo when its name alone is ambiguous. */
-const WIKI_TITLE: Record<string, string> = {
-  kochi: "Kochi",
-  alleppey: "Alappuzha",
-  "athirappilly-waterfalls": "Athirappilly Falls",
-  aanakulam: "Anakulam",
-  gavi: "Gavi, Kerala",
-  coorg: "Kodagu district",
-  mysuru: "Mysore Palace",
-  sakleshpur: "Sakleshpura",
-  kabini: "Kabini Reservoir",
-  trichy: "Tiruchirappalli",
-  kanniyakumari: "Kanyakumari",
-  courtallam: "Kutralam",
-  hogenakkal: "Hogenakkal Falls",
-  "kukke-subramanya": "Kukke Subramanya Temple",
-  belur: "Belur, Karnataka",
-  gokarna: "Gokarna, Karnataka",
-  idukki: "Idukki Dam",
-  wayanad: "Wayanad district",
+const DESTINATION_PHOTO: Record<string, { src: string; alt: string } | undefined> = {
+  munnar: { src: IMG.heroMunnar, alt: "Tea gardens in Munnar" },
+  alleppey: { src: IMG.heroBackwaters, alt: "Houseboat on the Alappuzha backwaters" },
+  varkala: { src: IMG.heroCoast, alt: "Varkala cliffs at dusk" },
+  "athirappilly-waterfalls": { src: IMG.water, alt: "Athirappilly Falls" },
+  coorg: { src: IMG.forest, alt: "Coffee plantation in Coorg" },
+  mysuru: { src: IMG.city, alt: "Mysore Palace" },
+  madurai: { src: IMG.temple, alt: "Meenakshi Temple in Madurai" },
+  dhanushkodi: { src: IMG.dhanushkodi, alt: "Dhanushkodi lighthouse" },
+  valparai: { src: IMG.road, alt: "Hairpin bends on the road to Valparai" },
 };
 
 export type Destination = {
@@ -106,15 +105,18 @@ export type Destination = {
   name: string;
   state: StateName;
   terrain: Terrain;
-  wiki: string;
   index: number;
 };
+
+export function destinationPhoto({ id, terrain }: Destination) {
+  return DESTINATION_PHOTO[id] ?? { src: TERRAIN_IMG[terrain], alt: `${TERRAIN_LABEL[terrain]} in South India` };
+}
 
 export const DESTINATIONS: Destination[] = STATES.flatMap((state) =>
   DIRECTORY[state].split(",").map((name) => ({ name, state })),
 ).map((d, i) => {
   const id = slug(d.name);
-  return { ...d, id, terrain: terrainOf(d.name), wiki: WIKI_TITLE[id] ?? d.name, index: i + 1 };
+  return { ...d, id, terrain: terrainOf(d.name), index: i + 1 };
 });
 
 export const findDestination = (id: string) => DESTINATIONS.find((d) => d.id === id);
