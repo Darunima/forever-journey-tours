@@ -29,9 +29,9 @@ export const Route = createFileRoute("/")({
 });
 
 const SLIDES = [
-  { img: IMG.heroMunnar, place: "Munnar", state: "Kerala", note: "Tea hills at first light", id: "munnar" },
-  { img: IMG.heroBackwaters, place: "Alleppey", state: "Kerala", note: "Slow mornings on the backwaters", id: "alleppey" },
-  { img: IMG.heroCoast, place: "Varkala", state: "Kerala", note: "Cliffs above a warm sea", id: "varkala" },
+  { img: IMG.heroMunnar, place: "Munnar", state: "Kerala", note: "Rolling hills of tea", id: "munnar" },
+  { img: IMG.heroBackwaters, place: "Alleppey", state: "Kerala", note: "Houseboats on the backwaters", id: "alleppey" },
+  { img: IMG.heroCoast, place: "Varkala", state: "Kerala", note: "Coastal cliffs at dusk", id: "varkala" },
 ] as const;
 
 function Hero() {

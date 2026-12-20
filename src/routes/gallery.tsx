@@ -31,7 +31,7 @@ function Gallery() {
         italic="the road ahead."
         copy="The kinds of landscapes we travel to. Photos from our own guest trips will be added here."
         img={IMG.heroCoast}
-        alt="Cliffs above a golden beach"
+        alt="Varkala cliffs above the sea at dusk"
       />
       <section className="bg-paper py-16 lg:py-24">
         <div className="wrap">
@@ -75,6 +75,9 @@ function Gallery() {
           {list.length === 0 ? (
             <p className="py-20 text-center font-display text-3xl text-olive italic">Photos for this category are coming soon.</p>
           ) : null}
+          <a href="/images/travel/credits.txt" className="mt-6 inline-block text-sm text-olive underline underline-offset-4">
+            Photo credits
+          </a>
         </div>
       </section>
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
