@@ -23,7 +23,8 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-ivory pt-32 pb-16 lg:pt-40 lg:pb-24">
-      <div className="animate-morph absolute -top-24 -right-32 size-[34rem] bg-sage/70" aria-hidden="true" />
+      <div className="animate-morph absolute -top-24 -right-32 size-[34rem] bg-sky-soft" aria-hidden="true" />
+      <div className="animate-morph absolute -bottom-40 -left-32 size-[26rem] bg-sun/30" aria-hidden="true" />
       <div className="wrap relative grid items-end gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
           <Reveal className="flex items-center gap-4 text-terracotta">

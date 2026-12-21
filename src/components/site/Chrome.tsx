@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EMAIL, INSTAGRAM, PHONE, PHONE_DISPLAY, REGISTRATION, STATES, wa } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.webp";
 import { WhatsAppIcon } from "./cards";
 import { EASE } from "./motion";
 
@@ -29,10 +30,25 @@ const PRIMARY = [
   { to: "/about", label: "About" },
 ] as const;
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, large = false }: { className?: string; large?: boolean }) {
   return (
-    <Link to="/" className={cn("font-display text-2xl leading-none tracking-tight", className)}>
-      Friends <span className="italic">Hollidayz</span>
+    <Link
+      to="/"
+      className={cn("flex items-center gap-3 font-display text-2xl leading-none tracking-tight", className)}
+    >
+      <img
+        src={logo}
+        alt="Friends Hollidayz logo"
+        width={512}
+        height={512}
+        className={cn(
+          "shrink-0 rounded-full bg-white object-cover shadow-[var(--shadow-float)] ring-2 ring-sun",
+          large ? "size-28" : "size-12",
+        )}
+      />
+      <span>
+        Friends <span className="italic">Hollidayz</span>
+      </span>
     </Link>
   );
 }
@@ -64,6 +80,7 @@ export function Nav() {
           scrolled && !open ? "bg-ivory/85 py-3 shadow-[0_1px_0_var(--border)] backdrop-blur-md" : "py-5",
         )}
       >
+        <div className="brand-bar absolute inset-x-0 top-0" aria-hidden="true" />
         <div className="wrap flex items-center justify-between gap-6 text-olive">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-9 xl:flex">
@@ -144,6 +161,7 @@ export function Nav() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8, duration: 0.8 }}
               >
+                <img src={logo} alt="" width={512} height={512} className="mb-6 size-36 rounded-full bg-white object-cover shadow-[var(--shadow-float)] ring-4 ring-sun" />
                 <p className="eyebrow text-[0.62rem] text-terracotta">Talk to us</p>
                 <a className="ulink block w-fit" href={`tel:+${PHONE}`}>
                   Dhanush · {PHONE_DISPLAY}
@@ -172,10 +190,11 @@ export function Nav() {
 export function Footer() {
   return (
     <footer className="bg-olive text-ivory">
+      <div className="brand-bar" aria-hidden="true" />
       <div className="wrap py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Logo className="text-4xl text-ivory" />
+            <Logo large className="flex-col items-start gap-5 text-4xl text-ivory" />
             <p className="mt-6 max-w-xs font-display text-2xl leading-snug text-ivory/85 italic">
               Where every trip becomes a story worth telling.
             </p>
@@ -241,7 +260,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-5 bottom-5 z-30 grid size-14 place-items-center rounded-full bg-olive text-ivory shadow-[var(--shadow-float)] transition-colors duration-500 hover:bg-terracotta"
+      className="fixed right-5 bottom-5 z-30 grid size-14 place-items-center rounded-full bg-botanical text-charcoal shadow-[var(--shadow-float)] transition-colors duration-500 hover:bg-sun"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1.6, duration: 0.8, ease: EASE }}

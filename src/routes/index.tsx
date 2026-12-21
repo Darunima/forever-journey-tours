@@ -54,8 +54,9 @@ function Hero() {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-ivory pt-28 pb-16 lg:min-h-svh lg:pt-32 lg:pb-20">
-      <div className="animate-morph absolute -top-40 -left-40 size-[38rem] bg-sand/70" aria-hidden="true" />
-      <div className="animate-morph absolute right-[-12rem] bottom-[-10rem] size-[40rem] bg-sage" aria-hidden="true" />
+      <div className="animate-morph absolute -top-40 -left-40 size-[38rem] bg-sun/35" aria-hidden="true" />
+      <div className="animate-morph absolute right-[-12rem] bottom-[-10rem] size-[40rem] bg-sky-soft" aria-hidden="true" />
+      <div className="animate-drift absolute top-1/3 left-1/2 size-56 rounded-full bg-botanical/25 blur-3xl" aria-hidden="true" />
 
       <div className="wrap relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <motion.div style={{ y: textY }} className="relative z-10">
@@ -81,12 +82,12 @@ function Hero() {
           </Reveal>
           <Reveal delay={1.1} className="mt-14 flex gap-10 border-t border-border pt-8 sm:gap-14">
             {[
-              { n: DESTINATIONS.length, l: "Destinations" },
-              { n: STATES.length, l: "States" },
-              { n: DEVOTIONAL.length, l: "Sacred journeys" },
+              { n: DESTINATIONS.length, l: "Destinations", c: "text-sky" },
+              { n: STATES.length, l: "States", c: "text-terracotta" },
+              { n: DEVOTIONAL.length, l: "Sacred journeys", c: "text-olive" },
             ].map((s) => (
               <div key={s.l}>
-                <Counter to={s.n} className="font-display text-5xl text-olive" />
+                <Counter to={s.n} className={cn("font-display text-5xl", s.c)} />
                 <p className="eyebrow mt-2 text-[0.6rem] text-muted-foreground">{s.l}</p>
               </div>
             ))}
@@ -187,12 +188,12 @@ function Hero() {
 function Marquee() {
   const names = DESTINATIONS.filter((_, n) => n % 3 === 0).map((d) => d.name);
   return (
-    <div className="overflow-hidden border-y border-border bg-paper py-6" aria-hidden="true">
+    <div className="overflow-hidden bg-linear-to-r from-sky via-olive to-terracotta py-6" aria-hidden="true">
       <div className="animate-marquee flex w-max hover:[animation-play-state:paused]">
         {[...names, ...names].map((n, k) => (
-          <span key={k} className="flex items-center font-display text-3xl whitespace-nowrap text-olive/80 italic">
+          <span key={k} className="flex items-center font-display text-3xl whitespace-nowrap text-ivory italic">
             <span className="px-8">{n}</span>
-            <span className="size-1.5 rounded-full bg-terracotta" />
+            <span className="size-2 rounded-full bg-sun" />
           </span>
         ))}
       </div>
@@ -397,7 +398,7 @@ function Categories() {
   const [active, setActive] = useState(0);
   const current = CATEGORIES[active] ?? CATEGORIES[0];
   return (
-    <section className="bg-ivory py-24 lg:py-36">
+    <section className="bg-sky-soft py-24 lg:py-36">
       <div className="wrap grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <SectionHead num="05" label="Ways to travel" title="A journey for" italic="every kind of traveller." />
@@ -480,7 +481,7 @@ function Band() {
 
 function Closing() {
   return (
-    <section className="bg-ivory py-24 lg:py-36">
+    <section className="bg-linear-to-br from-sand via-ivory to-sky-soft py-24 lg:py-36">
       <div className="wrap grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <Reveal className="rounded-md border border-border bg-paper p-10">
           <p className="eyebrow text-[0.62rem] text-terracotta">Guest stories</p>

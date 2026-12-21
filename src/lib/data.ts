@@ -1,33 +1,33 @@
-import heroMunnar from "@/assets/hero-munnar.jpg.asset.json";
-import heroBackwaters from "@/assets/hero-backwaters.jpg.asset.json";
-import heroCoast from "@/assets/hero-coast.jpg.asset.json";
-import mountain from "@/assets/mountain.jpg.asset.json";
-import water from "@/assets/water.jpg.asset.json";
-import temple from "@/assets/temple.jpg.asset.json";
-import forest from "@/assets/forest.jpg.asset.json";
-import city from "@/assets/city.jpg.asset.json";
-import park from "@/assets/park.jpg.asset.json";
-import students from "@/assets/students.jpg.asset.json";
-import group from "@/assets/group.jpg.asset.json";
-import dhanushkodi from "@/assets/dhanushkodi.jpg.asset.json";
-import food from "@/assets/food.jpg.asset.json";
-import road from "@/assets/road.jpg.asset.json";
+import heroMunnar from "@/assets/hero-munnar.jpg";
+import heroBackwaters from "@/assets/hero-backwaters.jpg";
+import heroCoast from "@/assets/hero-coast.jpg";
+import mountain from "@/assets/mountain.jpg";
+import water from "@/assets/water.jpg";
+import temple from "@/assets/temple.jpg";
+import forest from "@/assets/forest.jpg";
+import city from "@/assets/city.jpg";
+import park from "@/assets/park.jpg";
+import students from "@/assets/students.jpg";
+import group from "@/assets/group.jpg";
+import dhanushkodi from "@/assets/dhanushkodi.jpg";
+import food from "@/assets/food.jpg";
+import road from "@/assets/road.jpg";
 
 export const IMG = {
-  heroMunnar: heroMunnar.url,
-  heroBackwaters: heroBackwaters.url,
-  heroCoast: heroCoast.url,
-  mountain: mountain.url,
-  water: water.url,
-  temple: temple.url,
-  forest: forest.url,
-  city: city.url,
-  park: park.url,
-  students: students.url,
-  group: group.url,
-  dhanushkodi: dhanushkodi.url,
-  food: food.url,
-  road: road.url,
+  heroMunnar: heroMunnar,
+  heroBackwaters: heroBackwaters,
+  heroCoast: heroCoast,
+  mountain: mountain,
+  water: water,
+  temple: temple,
+  forest: forest,
+  city: city,
+  park: park,
+  students: students,
+  group: group,
+  dhanushkodi: dhanushkodi,
+  food: food,
+  road: road,
 } as const;
 
 export const PHONE = "916380211868";
