@@ -116,12 +116,21 @@ const WIKI_TITLE: Record<string, string> = {
   wayanad: "Wayanad district",
 };
 
+/** Our own pictures of destinations, keyed by destination id (file name in src/assets/destinations). */
+const OWN_PHOTOS = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>("../assets/destinations/*.jpg", { eager: true, import: "default" }),
+  ).map(([path, url]) => [path.replace(/^.*\/|\.jpg$/g, ""), url]),
+);
+
 export type Destination = {
   id: string;
   name: string;
   state: StateName;
   terrain: Terrain;
   wiki: string;
+  /** Built-in picture; when set, no photo is fetched from Wikipedia. */
+  photo?: string;
   index: number;
 };
 
@@ -129,7 +138,15 @@ export const DESTINATIONS: Destination[] = STATES.flatMap((state) =>
   DIRECTORY[state].split(",").map((name) => ({ name, state })),
 ).map((d, i) => {
   const id = slug(d.name);
-  return { ...d, id, terrain: terrainOf(d.name), wiki: WIKI_TITLE[id] ?? d.name, index: i + 1 };
+  const photo = OWN_PHOTOS[id];
+  return {
+    ...d,
+    id,
+    terrain: terrainOf(d.name),
+    wiki: WIKI_TITLE[id] ?? d.name,
+    index: i + 1,
+    ...(photo ? { photo } : {}),
+  };
 });
 
 export const findDestination = (id: string) => DESTINATIONS.find((d) => d.id === id);

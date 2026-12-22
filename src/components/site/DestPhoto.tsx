@@ -32,7 +32,8 @@ export function DestPhoto({
   className,
   priority = false,
 }: {
-  wiki: string;
+  /** Wikipedia article to look a photo up in; leave out to show only the built-in picture. */
+  wiki?: string | undefined;
   fallback: string;
   alt: string;
   className?: string;
@@ -43,8 +44,8 @@ export function DestPhoto({
   const [ready, setReady] = useState(false);
   const { data } = useQuery({
     queryKey: ["wiki-photo", wiki],
-    queryFn: () => wikiPhoto(wiki),
-    enabled: inView,
+    queryFn: () => (wiki ? wikiPhoto(wiki) : null),
+    enabled: inView && Boolean(wiki),
     staleTime: Infinity,
     retry: false,
   });

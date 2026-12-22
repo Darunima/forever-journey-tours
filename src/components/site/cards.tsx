@@ -18,8 +18,8 @@ export function DestinationCard({ d, i = 0, className }: { d: Destination; i?: n
       <Link to="/destinations/$id" params={{ id: d.id }} className="group block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem] rounded-b-md bg-sage">
           <DestPhoto
-            wiki={d.wiki}
-            fallback={TERRAIN_IMG[d.terrain]}
+            wiki={d.photo ? undefined : d.wiki}
+            fallback={d.photo ?? TERRAIN_IMG[d.terrain]}
             alt={`${d.name}, ${d.state}`}
             className="transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"
           />

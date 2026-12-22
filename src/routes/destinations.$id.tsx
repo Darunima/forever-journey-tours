@@ -59,9 +59,9 @@ function DestinationPage() {
         eyebrow={`${d.state} · ${TERRAIN_LABEL[d.terrain]}`}
         title={d.name}
         copy={`${d.name} is one of the ${d.state} destinations we plan journeys to. Tell us your dates and group size and we will shape the trip around you.`}
-        img={TERRAIN_IMG[d.terrain]}
+        img={d.photo ?? TERRAIN_IMG[d.terrain]}
         alt={`${d.name}, ${d.state}`}
-        wiki={d.wiki}
+        {...(d.photo ? {} : { wiki: d.wiki })}
       >
         <Link to="/book" search={{ destination: d.name }} className="btn btn-solid">
           Book this trip <ArrowRight className="size-4" />
